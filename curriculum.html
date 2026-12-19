@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learning & Subjects — Uganda CBC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black:   #0d0d0d;
+  --offwhite:#f7f4ef;
+  --cream:   #ede9e0;
+  --gold:    #c9922a;
+  --gold-lt: #f0c060;
+  --red:     #b82c2c;
+  --green:   #2a6e3f;
+  --green-lt:#e8f4ec;
+  --text:    #1a1a1a;
+  --muted:   #6b6558;
+  --border:  rgba(0,0,0,0.1);
+  --card-bg: #fff;
+  --r: 10px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--offwhite);
+  color: var(--text);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--black);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 40px;
+  height: 60px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; font-weight: 700;
+  color: var(--gold-lt);
+  letter-spacing: 0.5px;
+}
+.nav-logo span { color: #fff; font-weight: 300; }
+.nav-links { display: flex; gap: 28px; list-style: none; }
+.nav-links a {
+  text-decoration: none;
+  color: rgba(255,255,255,0.65);
+  font-size: 13px; font-weight: 500;
+  letter-spacing: 0.5px;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--gold-lt); }
+.nav-flag {
+  display: flex; gap: 3px; align-items: center;
+}
+.flag-stripe { width: 5px; height: 28px; border-radius: 2px; }
+
+/* ─── HERO ─── */
+.hero {
+  background: var(--black);
+  position: relative;
+  overflow: hidden;
+  padding: 80px 40px 90px;
+  display: flex; align-items: center;
+  min-height: 520px;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 80% 50%, rgba(201,146,42,0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 80% at 10% 80%, rgba(184,44,44,0.08) 0%, transparent 60%);
+}
+.hero-inner {
+  position: relative; z-index: 1;
+  max-width: 1100px; margin: 0 auto; width: 100%;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+}
+.hero-eyebrow {
+  display: inline-block;
+  background: var(--gold);
+  color: #fff;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 2.5px; text-transform: uppercase;
+  padding: 5px 14px; border-radius: 4px;
+  margin-bottom: 20px;
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(36px, 5vw, 58px);
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.08;
+  margin-bottom: 22px;
+}
+.hero h1 em {
+  color: var(--gold-lt);
+  font-style: normal;
+}
+.hero-desc {
+  color: rgba(255,255,255,0.65);
+  font-size: 15px; font-weight: 300;
+  max-width: 440px;
+  margin-bottom: 36px;
+  line-height: 1.7;
+}
+.hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--gold);
+  color: #fff;
+  padding: 13px 28px;
+  border-radius: var(--r);
+  text-decoration: none;
+  font-size: 14px; font-weight: 600;
+  transition: background 0.2s, transform 0.15s;
+  display: inline-block;
+}
+.btn-primary:hover { background: #b07d20; transform: translateY(-1px); }
+.btn-outline {
+  background: transparent;
+  color: rgba(255,255,255,0.8);
+  border: 1.5px solid rgba(255,255,255,0.25);
+  padding: 13px 28px;
+  border-radius: var(--r);
+  text-decoration: none;
+  font-size: 14px; font-weight: 500;
+  transition: border-color 0.2s, color 0.2s;
+  display: inline-block;
+}
+.btn-outline:hover { border-color: var(--gold-lt); color: var(--gold-lt); }
+
+/* Hero stats panel */
+.hero-stats {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  padding: 36px;
+  backdrop-filter: blur(8px);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+}
+.stat-item { border-left: 3px solid var(--gold); padding-left: 16px; }
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px; font-weight: 700;
+  color: var(--gold-lt);
+  line-height: 1;
+}
+.stat-label {
+  font-size: 12px; color: rgba(255,255,255,0.5);
+  margin-top: 4px; font-weight: 400;
+  text-transform: uppercase; letter-spacing: 0.8px;
+}
+.stat-item.accent { border-color: var(--red); }
+.stat-item.accent .stat-num { color: #ef9090; }
+
+/* ─── SECTION WRAPPER ─── */
+.section { padding: 70px 40px; max-width: 1100px; margin: 0 auto; }
+.section-full { padding: 70px 40px; background: var(--card-bg); }
+.section-full .inner { max-width: 1100px; margin: 0 auto; }
+
+.section-tag {
+  display: inline-block;
+  background: var(--green-lt);
+  color: var(--green);
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 2px; text-transform: uppercase;
+  padding: 5px 14px; border-radius: 4px;
+  margin-bottom: 14px;
+}
+.section-tag.gold { background: #fdf3e3; color: var(--gold); }
+.section-tag.red  { background: #fdeaea; color: var(--red); }
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(26px, 3.5vw, 38px);
+  font-weight: 700;
+  margin-bottom: 10px;
+  line-height: 1.2;
+}
+.section-sub {
+  color: var(--muted);
+  font-size: 15px; max-width: 580px;
+  margin-bottom: 40px;
+  font-weight: 300;
+}
+
+/* ─── ABOUT STRIP ─── */
+.about-strip {
+  background: var(--gold);
+  color: #fff;
+  padding: 32px 40px;
+  display: flex; align-items: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+.about-strip p {
+  flex: 1; min-width: 260px;
+  font-size: 15px; line-height: 1.7; font-weight: 300;
+}
+.about-strip strong { font-weight: 600; }
+.about-icon {
+  width: 60px; height: 60px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px; flex-shrink: 0;
+}
+
+/* ─── DOMAINS GRID ─── */
+.domains-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+.domain-card {
+  background: var(--card-bg);
+  border-radius: 14px;
+  padding: 30px;
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: default;
+}
+.domain-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.1);
+}
+.domain-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 4px;
+}
+.domain-card.sci::before  { background: linear-gradient(90deg, #1a6e9e, #5bc0eb); }
+.domain-card.math::before { background: linear-gradient(90deg, #2a6e3f, #52c77a); }
+.domain-card.hum::before  { background: linear-gradient(90deg, #8b2fc9, #c97af0); }
+.domain-card.arts::before { background: linear-gradient(90deg, #c9922a, #f0c060); }
+
+.domain-icon { font-size: 32px; margin-bottom: 14px; display: block; }
+.domain-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; font-weight: 700;
+  margin-bottom: 10px;
+}
+.domain-card p {
+  font-size: 13px; color: var(--muted);
+  margin-bottom: 18px; line-height: 1.6;
+}
+.subject-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill {
+  background: var(--cream);
+  color: var(--text);
+  font-size: 11px; font-weight: 500;
+  padding: 4px 10px; border-radius: 20px;
+  white-space: nowrap;
+}
+.pill.blue   { background: #e4f1fa; color: #1a6e9e; }
+.pill.green  { background: #e8f4ec; color: var(--green); }
+.pill.purple { background: #f0e8fa; color: #6b2fa0; }
+.pill.gold   { background: #fdf3e3; color: var(--gold); }
+
+/* ─── FEATURES 3-COL ─── */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+.feature-card {
+  padding: 28px;
+  border-radius: 12px;
+  background: var(--cream);
+  border: 1px solid rgba(0,0,0,0.06);
+  transition: background 0.2s;
+}
+.feature-card:hover { background: #e8e4d8; }
+.feature-icon {
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  margin-bottom: 16px;
+}
+.feature-icon.green  { background: var(--green-lt); }
+.feature-icon.gold   { background: #fdf3e3; }
+.feature-icon.blue   { background: #e4f1fa; }
+.feature-icon.red    { background: #fdeaea; }
+.feature-icon.purple { background: #f0e8fa; }
+.feature-card h4 {
+  font-size: 15px; font-weight: 600;
+  margin-bottom: 8px;
+}
+.feature-card p {
+  font-size: 13px; color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ─── SUBJECTS TABLE ─── */
+.subjects-section { background: var(--black); padding: 70px 40px; }
+.subjects-section .inner { max-width: 1100px; margin: 0 auto; }
+.subjects-section .section-title { color: #fff; }
+.subjects-section .section-sub { color: rgba(255,255,255,0.5); }
+.subjects-section .section-tag { background: rgba(201,146,42,0.2); color: var(--gold-lt); }
+
+.level-tabs {
+  display: flex; gap: 10px; margin-bottom: 32px; flex-wrap: wrap;
+}
+.tab-btn {
+  background: rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.6);
+  border: 1px solid rgba(255,255,255,0.12);
+  padding: 9px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px; font-weight: 500;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.2s;
+}
+.tab-btn.active, .tab-btn:hover {
+  background: var(--gold);
+  color: #fff;
+  border-color: var(--gold);
+}
+
+.subjects-panel { display: none; }
+.subjects-panel.active { display: block; }
+
+.subjects-table {
+  width: 100%; border-collapse: collapse;
+}
+.subjects-table th {
+  text-align: left; padding: 12px 16px;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.subjects-table td {
+  padding: 14px 16px;
+  font-size: 14px;
+  color: rgba(255,255,255,0.8);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  vertical-align: top;
+}
+.subjects-table tr:hover td { background: rgba(255,255,255,0.03); }
+.status-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px; font-weight: 600;
+}
+.status-badge.compulsory { background: rgba(42,110,63,0.3); color: #5dd98a; }
+.status-badge.optional   { background: rgba(201,146,42,0.25); color: var(--gold-lt); }
+.status-badge.new        { background: rgba(184,44,44,0.3); color: #ef9090; }
+
+/* ─── ASSESSMENT SECTION ─── */
+.assessment-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+@media (max-width: 700px) { .assessment-grid { grid-template-columns: 1fr; } }
+
+.assess-card {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.assess-header {
+  padding: 22px 26px;
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; font-weight: 700;
+  display: flex; align-items: center; gap: 12px;
+}
+.assess-header.green  { background: var(--green); color: #fff; }
+.assess-header.gold   { background: var(--gold); color: #fff; }
+.assess-body { padding: 22px 26px; background: var(--card-bg); }
+.assess-body ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.assess-body li {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 14px; color: var(--muted);
+}
+.assess-body li::before {
+  content: '✓';
+  color: var(--green); font-weight: 700;
+  margin-top: 1px; flex-shrink: 0;
+}
+
+/* Weight bar */
+.weight-row {
+  display: flex; align-items: center; gap: 14px;
+  margin-top: 18px; padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+.weight-label { font-size: 13px; font-weight: 600; min-width: 90px; }
+.weight-bar-bg {
+  flex: 1; height: 10px;
+  background: var(--cream);
+  border-radius: 5px; overflow: hidden;
+}
+.weight-bar-fill {
+  height: 100%; border-radius: 5px;
+}
+.weight-bar-fill.green { background: var(--green); }
+.weight-bar-fill.gold  { background: var(--gold); }
+.weight-pct {
+  font-size: 14px; font-weight: 700;
+  min-width: 38px; text-align: right;
+}
+
+/* ─── CROSS-CUTTING ─── */
+.crosscut-chips {
+  display: flex; flex-wrap: wrap; gap: 12px;
+  margin-top: 10px;
+}
+.crosscut-chip {
+  background: var(--card-bg);
+  border: 1.5px solid var(--border);
+  border-radius: 40px;
+  padding: 10px 20px;
+  font-size: 13px; font-weight: 500;
+  display: flex; align-items: center; gap: 8px;
+  transition: border-color 0.2s, background 0.2s;
+  cursor: default;
+}
+.crosscut-chip:hover {
+  border-color: var(--gold);
+  background: #fdf3e3;
+}
+.crosscut-chip .icon { font-size: 18px; }
+
+/* ─── SKILLS SECTION ─── */
+.skills-split {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start;
+}
+@media (max-width: 700px) { .skills-split { grid-template-columns: 1fr; } }
+.skills-list { display: flex; flex-direction: column; gap: 14px; }
+.skill-row {
+  display: flex; align-items: center; gap: 14px;
+}
+.skill-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%; flex-shrink: 0;
+}
+.skill-name { font-size: 14px; font-weight: 500; flex: 1; }
+.skill-bar-bg {
+  width: 120px; height: 6px;
+  background: var(--cream); border-radius: 3px; overflow: hidden;
+}
+.skill-bar-fill {
+  height: 100%; border-radius: 3px;
+}
+
+/* ─── CALLOUT ─── */
+.callout {
+  background: var(--green);
+  border-radius: 16px;
+  padding: 40px 50px;
+  display: flex; align-items: center; gap: 30px;
+  flex-wrap: wrap;
+  margin: 60px auto;
+  max-width: 1100px;
+}
+.callout-icon { font-size: 48px; flex-shrink: 0; }
+.callout-text { flex: 1; min-width: 220px; }
+.callout-text h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px; font-weight: 700; color: #fff;
+  margin-bottom: 8px;
+}
+.callout-text p { color: rgba(255,255,255,0.75); font-size: 14px; font-weight: 300; line-height: 1.65; }
+.callout-stat {
+  background: rgba(255,255,255,0.15);
+  border-radius: 12px;
+  padding: 20px 28px; text-align: center; flex-shrink: 0;
+}
+.callout-stat .num {
+  font-family: 'Playfair Display', serif;
+  font-size: 38px; font-weight: 700; color: #fff; display: block;
+}
+.callout-stat .lbl { font-size: 12px; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 1px; }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--black);
+  color: rgba(255,255,255,0.4);
+  text-align: center;
+  padding: 32px 40px;
+  font-size: 13px;
+  line-height: 1.8;
+}
+footer a { color: var(--gold-lt); text-decoration: none; }
+footer strong { color: rgba(255,255,255,0.7); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .hero { padding: 50px 20px 60px; }
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-stats { grid-template-columns: 1fr 1fr; }
+  .section { padding: 50px 20px; }
+  .section-full { padding: 50px 20px; }
+  .subjects-section { padding: 50px 20px; }
+  .callout { padding: 30px 24px; }
+  .about-strip { padding: 28px 20px; }
+  .domains-grid { grid-template-columns: 1fr; }
+  .skills-split { grid-template-columns: 1fr; }
+}
+
+/* Fade-in on scroll */
+.fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.fade-in.visible { opacity: 1; transform: none; }
+</style>
+<style>.page-hero{min-height:300px;padding:60px 40px}.page-hero .hero-inner{grid-template-columns:1fr}.cform{display:grid;gap:14px;max-width:560px}.cform input,.cform textarea,.cform select{font:inherit;padding:12px 14px;border:1px solid var(--border);border-radius:var(--r);background:#fff}.cform button{border:0;cursor:pointer;justify-self:start}details.faq{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:18px 22px;margin-bottom:12px}details.faq summary{font-weight:600;cursor:pointer}details.faq p{margin-top:10px;color:var(--muted)}.nav-links{flex-wrap:wrap}@media(max-width:800px){nav{height:auto;padding:12px 20px;flex-wrap:wrap;gap:10px}.nav-links{gap:14px}}</style><meta name="description" content="Compulsory and elective subjects and how CBC lessons work."><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="extras.css"></head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo" style="text-decoration:none">Uganda <span>CBC</span></a>
+  <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About CBC</a></li><li><a href="curriculum.html" style="color:var(--gold-lt)">Learning & Subjects</a></li><li><a href="teachers.html">Teachers & Parents</a></li><li><a href="faq.html">FAQs</a></li><li><a href="quiz.html">Quiz</a></li><li><a href="contact.html">Contact</a></li></ul>
+  <div class="nav-flag">
+    <div class="flag-stripe" style="background:#111;"></div>
+    <div class="flag-stripe" style="background:#fcdc04;"></div>
+    <div class="flag-stripe" style="background:#de3908;"></div>
+    <div class="flag-stripe" style="background:#111;"></div>
+    <div class="flag-stripe" style="background:#fcdc04;"></div>
+    <div class="flag-stripe" style="background:#de3908;"></div>
+  </div>
+</nav>
+<section class="hero page-hero"><div class="hero-inner"><div><span class="hero-eyebrow">Framework</span><h1>How Learning is <em>Organised</em></h1><p class="hero-desc">A lighter subject load, deeper learning, and assessment that follows the learner across all four years of O-Level.</p></div></div></section><section class="section fade-in"><span class="section-tag">Subjects</span><h2 class="section-title">Compulsory and Elective Subjects</h2><p class="section-sub">In S.1 and S.2 learners study a common core; from S.3 they narrow down to a manageable set.</p><div class="features-grid"><div class="feature-card"><div class="feature-icon">📘</div><h3>S.1 – S.2: 11 compulsory</h3><p>English, Mathematics, Physics, Chemistry, Biology, History & Political Education, Geography, Physical Education, Religious Education, Entrepreneurship and Kiswahili, plus electives.</p></div><div class="feature-card"><div class="feature-icon">📗</div><h3>S.3 – S.4: 7 compulsory</h3><p>English, Mathematics, Physics, Chemistry, Biology, History & Political Education and Geography, plus one or two electives.</p></div><div class="feature-card"><div class="feature-icon">🛠️</div><h3>Electives</h3><p>Choices include ICT, Agriculture, Art & Design, Performing Arts, Nutrition & Food Technology, Technology & Design and foreign or local languages.</p></div><div class="feature-card"><div class="feature-icon">🧪</div><h3>Projects</h3><p>Every learner completes integrated projects that connect several subjects to a real community problem.</p></div></div></section><section class="section fade-in"><span class="section-tag">Teaching</span><h2 class="section-title">A Typical CBC Lesson</h2><p class="section-sub">Lessons follow a learner-centred pattern.</p><div class="features-grid"><div class="feature-card"><div class="feature-icon">1️⃣</div><h3>Introduce</h3><p>The teacher sets a real-life scenario or question linked to the learning outcome.</p></div><div class="feature-card"><div class="feature-icon">2️⃣</div><h3>Explore</h3><p>Learners work in groups to research, experiment or discuss.</p></div><div class="feature-card"><div class="feature-icon">3️⃣</div><h3>Share</h3><p>Groups present findings and the class reflects together.</p></div><div class="feature-card"><div class="feature-icon">4️⃣</div><h3>Assess</h3><p>The teacher records evidence of competence in the activity of integration.</p></div></div></section>
+<!-- FOOTER -->
+<footer>
+  <p><strong>Uganda Competency-Based Curriculum</strong></p>
+  <p>Developed by the <strong>National Curriculum Development Centre (NCDC)</strong> · Plot M838, Kyambogo, P.O. Box 7002, Kampala, Uganda</p>
+  <p style="margin-top:8px;">Official resources: <a href="https://ncdc.go.ug" target="_blank">ncdc.go.ug</a> &nbsp;·&nbsp; <a href="https://uneb.ac.ug" target="_blank">uneb.ac.ug</a> &nbsp;·&nbsp; Ministry of Education and Sports</p>
+  <p style="margin-top:12px; font-size:11px; opacity:0.5;">This site is an informational reference. Content compiled from official NCDC and UNEB publications, 2019–2025.</p>
+</footer>
+
+<script>
+// Tab switching
+function showTab(level, btn) {
+  document.querySelectorAll('.subjects-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + level).classList.add('active');
+  btn.classList.add('active');
+}
+
+// Scroll fade-in
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Smooth scroll for nav
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+<script src="extras.js"></script></body>
+</html>

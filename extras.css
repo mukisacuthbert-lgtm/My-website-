@@ -1,0 +1,11 @@
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-lt));z-index:200}
+#totop{position:fixed;right:22px;bottom:22px;width:46px;height:46px;border-radius:50%;border:0;background:var(--gold);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:150}
+#totop.show{opacity:1;pointer-events:auto}#totop:hover{transform:translateY(-3px)}
+.menu-btn{display:none;background:none;border:1px solid rgba(255,255,255,.3);color:#fff;font-size:20px;border-radius:6px;padding:4px 10px;cursor:pointer}
+@media(max-width:800px){nav{flex-wrap:wrap;height:auto;padding:12px 20px}.menu-btn{display:block}.nav-flag{display:none}.nav-links{display:none;width:100%;flex-direction:column;gap:12px;padding:12px 0}.nav-links.open{display:flex}.hero-inner{grid-template-columns:1fr!important}.hero{padding:50px 20px}}
+.quiz-q{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:22px;margin-bottom:16px}
+.quiz-q h3{font-size:16px;margin-bottom:12px}
+.quiz-q label{display:block;padding:10px 14px;border:1px solid var(--border);border-radius:8px;margin-bottom:8px;cursor:pointer}
+.quiz-q label.right{background:var(--green-lt);border-color:var(--green)}.quiz-q label.wrong{background:#fbeaea;border-color:var(--red)}
+.quiz-result{font-family:'Playfair Display',serif;font-size:28px;margin-top:18px}
+.updated{margin-top:10px;font-size:11px;opacity:.6}

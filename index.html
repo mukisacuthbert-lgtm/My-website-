@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uganda CBC — New Competency-Based Curriculum</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black:   #0d0d0d;
+  --offwhite:#f7f4ef;
+  --cream:   #ede9e0;
+  --gold:    #c9922a;
+  --gold-lt: #f0c060;
+  --red:     #b82c2c;
+  --green:   #2a6e3f;
+  --green-lt:#e8f4ec;
+  --text:    #1a1a1a;
+  --muted:   #6b6558;
+  --border:  rgba(0,0,0,0.1);
+  --card-bg: #fff;
+  --r: 10px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--offwhite);
+  color: var(--text);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--black);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 40px;
+  height: 60px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; font-weight: 700;
+  color: var(--gold-lt);
+  letter-spacing: 0.5px;
+}
+.nav-logo span { color: #fff; font-weight: 300; }
+.nav-links { display: flex; gap: 28px; list-style: none; }
+.nav-links a {
+  text-decoration: none;
+  color: rgba(255,255,255,0.65);
+  font-size: 13px; font-weight: 500;
+  letter-spacing: 0.5px;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--gold-lt); }
+.nav-flag {
+  display: flex; gap: 3px; align-items: center;
+}
+.flag-stripe { width: 5px; height: 28px; border-radius: 2px; }
+
+/* ─── HERO ─── */
+.hero {
+  background: var(--black);
+  position: relative;
+  overflow: hidden;
+  padding: 80px 40px 90px;
+  display: flex; align-items: center;
+  min-height: 520px;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 80% 50%, rgba(201,146,42,0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 80% at 10% 80%, rgba(184,44,44,0.08) 0%, transparent 60%);
+}
+.hero-inner {
+  position: relative; z-index: 1;
+  max-width: 1100px; margin: 0 auto; width: 100%;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+}
+.hero-eyebrow {
+  display: inline-block;
+  background: var(--gold);
+  color: #fff;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 2.5px; text-transform: uppercase;
+  padding: 5px 14px; border-radius: 4px;
+  margin-bottom: 20px;
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(36px, 5vw, 58px);
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.08;
+  margin-bottom: 22px;
+}
+.hero h1 em {
+  color: var(--gold-lt);
+  font-style: normal;
+}
+.hero-desc {
+  color: rgba(255,255,255,0.65);
+  font-size: 15px; font-weight: 300;
+  max-width: 440px;
+  margin-bottom: 36px;
+  line-height: 1.7;
+}
+.hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--gold);
+  color: #fff;
+  padding: 13px 28px;
+  border-radius: var(--r);
+  text-decoration: none;
+  font-size: 14px; font-weight: 600;
+  transition: background 0.2s, transform 0.15s;
+  display: inline-block;
+}
+.btn-primary:hover { background: #b07d20; transform: translateY(-1px); }
+.btn-outline {
+  background: transparent;
+  color: rgba(255,255,255,0.8);
+  border: 1.5px solid rgba(255,255,255,0.25);
+  padding: 13px 28px;
+  border-radius: var(--r);
+  text-decoration: none;
+  font-size: 14px; font-weight: 500;
+  transition: border-color 0.2s, color 0.2s;
+  display: inline-block;
+}
+.btn-outline:hover { border-color: var(--gold-lt); color: var(--gold-lt); }
+
+/* Hero stats panel */
+.hero-stats {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  padding: 36px;
+  backdrop-filter: blur(8px);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+}
+.stat-item { border-left: 3px solid var(--gold); padding-left: 16px; }
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px; font-weight: 700;
+  color: var(--gold-lt);
+  line-height: 1;
+}
+.stat-label {
+  font-size: 12px; color: rgba(255,255,255,0.5);
+  margin-top: 4px; font-weight: 400;
+  text-transform: uppercase; letter-spacing: 0.8px;
+}
+.stat-item.accent { border-color: var(--red); }
+.stat-item.accent .stat-num { color: #ef9090; }
+
+/* ─── SECTION WRAPPER ─── */
+.section { padding: 70px 40px; max-width: 1100px; margin: 0 auto; }
+.section-full { padding: 70px 40px; background: var(--card-bg); }
+.section-full .inner { max-width: 1100px; margin: 0 auto; }
+
+.section-tag {
+  display: inline-block;
+  background: var(--green-lt);
+  color: var(--green);
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 2px; text-transform: uppercase;
+  padding: 5px 14px; border-radius: 4px;
+  margin-bottom: 14px;
+}
+.section-tag.gold { background: #fdf3e3; color: var(--gold); }
+.section-tag.red  { background: #fdeaea; color: var(--red); }
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(26px, 3.5vw, 38px);
+  font-weight: 700;
+  margin-bottom: 10px;
+  line-height: 1.2;
+}
+.section-sub {
+  color: var(--muted);
+  font-size: 15px; max-width: 580px;
+  margin-bottom: 40px;
+  font-weight: 300;
+}
+
+/* ─── ABOUT STRIP ─── */
+.about-strip {
+  background: var(--gold);
+  color: #fff;
+  padding: 32px 40px;
+  display: flex; align-items: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+.about-strip p {
+  flex: 1; min-width: 260px;
+  font-size: 15px; line-height: 1.7; font-weight: 300;
+}
+.about-strip strong { font-weight: 600; }
+.about-icon {
+  width: 60px; height: 60px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px; flex-shrink: 0;
+}
+
+/* ─── DOMAINS GRID ─── */
+.domains-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+.domain-card {
+  background: var(--card-bg);
+  border-radius: 14px;
+  padding: 30px;
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: default;
+}
+.domain-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.1);
+}
+.domain-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 4px;
+}
+.domain-card.sci::before  { background: linear-gradient(90deg, #1a6e9e, #5bc0eb); }
+.domain-card.math::before { background: linear-gradient(90deg, #2a6e3f, #52c77a); }
+.domain-card.hum::before  { background: linear-gradient(90deg, #8b2fc9, #c97af0); }
+.domain-card.arts::before { background: linear-gradient(90deg, #c9922a, #f0c060); }
+
+.domain-icon { font-size: 32px; margin-bottom: 14px; display: block; }
+.domain-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; font-weight: 700;
+  margin-bottom: 10px;
+}
+.domain-card p {
+  font-size: 13px; color: var(--muted);
+  margin-bottom: 18px; line-height: 1.6;
+}
+.subject-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill {
+  background: var(--cream);
+  color: var(--text);
+  font-size: 11px; font-weight: 500;
+  padding: 4px 10px; border-radius: 20px;
+  white-space: nowrap;
+}
+.pill.blue   { background: #e4f1fa; color: #1a6e9e; }
+.pill.green  { background: #e8f4ec; color: var(--green); }
+.pill.purple { background: #f0e8fa; color: #6b2fa0; }
+.pill.gold   { background: #fdf3e3; color: var(--gold); }
+
+/* ─── FEATURES 3-COL ─── */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+.feature-card {
+  padding: 28px;
+  border-radius: 12px;
+  background: var(--cream);
+  border: 1px solid rgba(0,0,0,0.06);
+  transition: background 0.2s;
+}
+.feature-card:hover { background: #e8e4d8; }
+.feature-icon {
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  margin-bottom: 16px;
+}
+.feature-icon.green  { background: var(--green-lt); }
+.feature-icon.gold   { background: #fdf3e3; }
+.feature-icon.blue   { background: #e4f1fa; }
+.feature-icon.red    { background: #fdeaea; }
+.feature-icon.purple { background: #f0e8fa; }
+.feature-card h4 {
+  font-size: 15px; font-weight: 600;
+  margin-bottom: 8px;
+}
+.feature-card p {
+  font-size: 13px; color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ─── SUBJECTS TABLE ─── */
+.subjects-section { background: var(--black); padding: 70px 40px; }
+.subjects-section .inner { max-width: 1100px; margin: 0 auto; }
+.subjects-section .section-title { color: #fff; }
+.subjects-section .section-sub { color: rgba(255,255,255,0.5); }
+.subjects-section .section-tag { background: rgba(201,146,42,0.2); color: var(--gold-lt); }
+
+.level-tabs {
+  display: flex; gap: 10px; margin-bottom: 32px; flex-wrap: wrap;
+}
+.tab-btn {
+  background: rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.6);
+  border: 1px solid rgba(255,255,255,0.12);
+  padding: 9px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px; font-weight: 500;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.2s;
+}
+.tab-btn.active, .tab-btn:hover {
+  background: var(--gold);
+  color: #fff;
+  border-color: var(--gold);
+}
+
+.subjects-panel { display: none; }
+.subjects-panel.active { display: block; }
+
+.subjects-table {
+  width: 100%; border-collapse: collapse;
+}
+.subjects-table th {
+  text-align: left; padding: 12px 16px;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.subjects-table td {
+  padding: 14px 16px;
+  font-size: 14px;
+  color: rgba(255,255,255,0.8);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  vertical-align: top;
+}
+.subjects-table tr:hover td { background: rgba(255,255,255,0.03); }
+.status-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px; font-weight: 600;
+}
+.status-badge.compulsory { background: rgba(42,110,63,0.3); color: #5dd98a; }
+.status-badge.optional   { background: rgba(201,146,42,0.25); color: var(--gold-lt); }
+.status-badge.new        { background: rgba(184,44,44,0.3); color: #ef9090; }
+
+/* ─── ASSESSMENT SECTION ─── */
+.assessment-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+@media (max-width: 700px) { .assessment-grid { grid-template-columns: 1fr; } }
+
+.assess-card {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.assess-header {
+  padding: 22px 26px;
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; font-weight: 700;
+  display: flex; align-items: center; gap: 12px;
+}
+.assess-header.green  { background: var(--green); color: #fff; }
+.assess-header.gold   { background: var(--gold); color: #fff; }
+.assess-body { padding: 22px 26px; background: var(--card-bg); }
+.assess-body ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.assess-body li {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 14px; color: var(--muted);
+}
+.assess-body li::before {
+  content: '✓';
+  color: var(--green); font-weight: 700;
+  margin-top: 1px; flex-shrink: 0;
+}
+
+/* Weight bar */
+.weight-row {
+  display: flex; align-items: center; gap: 14px;
+  margin-top: 18px; padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+.weight-label { font-size: 13px; font-weight: 600; min-width: 90px; }
+.weight-bar-bg {
+  flex: 1; height: 10px;
+  background: var(--cream);
+  border-radius: 5px; overflow: hidden;
+}
+.weight-bar-fill {
+  height: 100%; border-radius: 5px;
+}
+.weight-bar-fill.green { background: var(--green); }
+.weight-bar-fill.gold  { background: var(--gold); }
+.weight-pct {
+  font-size: 14px; font-weight: 700;
+  min-width: 38px; text-align: right;
+}
+
+/* ─── CROSS-CUTTING ─── */
+.crosscut-chips {
+  display: flex; flex-wrap: wrap; gap: 12px;
+  margin-top: 10px;
+}
+.crosscut-chip {
+  background: var(--card-bg);
+  border: 1.5px solid var(--border);
+  border-radius: 40px;
+  padding: 10px 20px;
+  font-size: 13px; font-weight: 500;
+  display: flex; align-items: center; gap: 8px;
+  transition: border-color 0.2s, background 0.2s;
+  cursor: default;
+}
+.crosscut-chip:hover {
+  border-color: var(--gold);
+  background: #fdf3e3;
+}
+.crosscut-chip .icon { font-size: 18px; }
+
+/* ─── SKILLS SECTION ─── */
+.skills-split {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start;
+}
+@media (max-width: 700px) { .skills-split { grid-template-columns: 1fr; } }
+.skills-list { display: flex; flex-direction: column; gap: 14px; }
+.skill-row {
+  display: flex; align-items: center; gap: 14px;
+}
+.skill-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%; flex-shrink: 0;
+}
+.skill-name { font-size: 14px; font-weight: 500; flex: 1; }
+.skill-bar-bg {
+  width: 120px; height: 6px;
+  background: var(--cream); border-radius: 3px; overflow: hidden;
+}
+.skill-bar-fill {
+  height: 100%; border-radius: 3px;
+}
+
+/* ─── CALLOUT ─── */
+.callout {
+  background: var(--green);
+  border-radius: 16px;
+  padding: 40px 50px;
+  display: flex; align-items: center; gap: 30px;
+  flex-wrap: wrap;
+  margin: 60px auto;
+  max-width: 1100px;
+}
+.callout-icon { font-size: 48px; flex-shrink: 0; }
+.callout-text { flex: 1; min-width: 220px; }
+.callout-text h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px; font-weight: 700; color: #fff;
+  margin-bottom: 8px;
+}
+.callout-text p { color: rgba(255,255,255,0.75); font-size: 14px; font-weight: 300; line-height: 1.65; }
+.callout-stat {
+  background: rgba(255,255,255,0.15);
+  border-radius: 12px;
+  padding: 20px 28px; text-align: center; flex-shrink: 0;
+}
+.callout-stat .num {
+  font-family: 'Playfair Display', serif;
+  font-size: 38px; font-weight: 700; color: #fff; display: block;
+}
+.callout-stat .lbl { font-size: 12px; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 1px; }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--black);
+  color: rgba(255,255,255,0.4);
+  text-align: center;
+  padding: 32px 40px;
+  font-size: 13px;
+  line-height: 1.8;
+}
+footer a { color: var(--gold-lt); text-decoration: none; }
+footer strong { color: rgba(255,255,255,0.7); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .hero { padding: 50px 20px 60px; }
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-stats { grid-template-columns: 1fr 1fr; }
+  .section { padding: 50px 20px; }
+  .section-full { padding: 50px 20px; }
+  .subjects-section { padding: 50px 20px; }
+  .callout { padding: 30px 24px; }
+  .about-strip { padding: 28px 20px; }
+  .domains-grid { grid-template-columns: 1fr; }
+  .skills-split { grid-template-columns: 1fr; }
+}
+
+/* Fade-in on scroll */
+.fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.fade-in.visible { opacity: 1; transform: none; }
+</style>
+<style>.page-hero{min-height:300px;padding:60px 40px}.page-hero .hero-inner{grid-template-columns:1fr}.cform{display:grid;gap:14px;max-width:560px}.cform input,.cform textarea,.cform select{font:inherit;padding:12px 14px;border:1px solid var(--border);border-radius:var(--r);background:#fff}.cform button{border:0;cursor:pointer;justify-self:start}details.faq{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:18px 22px;margin-bottom:12px}details.faq summary{font-weight:600;cursor:pointer}details.faq p{margin-top:10px;color:var(--muted)}.nav-links{flex-wrap:wrap}@media(max-width:800px){nav{height:auto;padding:12px 20px;flex-wrap:wrap;gap:10px}.nav-links{gap:14px}}</style><meta name="description" content="Uganda's new Competency-Based Curriculum explained: learning domains, subjects, assessment and key skills."><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="extras.css"></head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo" style="text-decoration:none">Uganda <span>CBC</span></a>
+  <ul class="nav-links"><li><a href="index.html" style="color:var(--gold-lt)">Home</a></li><li><a href="about.html">About CBC</a></li><li><a href="curriculum.html">Learning & Subjects</a></li><li><a href="teachers.html">Teachers & Parents</a></li><li><a href="faq.html">FAQs</a></li><li><a href="quiz.html">Quiz</a></li><li><a href="contact.html">Contact</a></li></ul>
+  <div class="nav-flag">
+    <div class="flag-stripe" style="background:#111;"></div>
+    <div class="flag-stripe" style="background:#fcdc04;"></div>
+    <div class="flag-stripe" style="background:#de3908;"></div>
+    <div class="flag-stripe" style="background:#111;"></div>
+    <div class="flag-stripe" style="background:#fcdc04;"></div>
+    <div class="flag-stripe" style="background:#de3908;"></div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <span class="hero-eyebrow">Republic of Uganda · NCDC</span>
+      <h1>The New <em>Competency-Based</em> Curriculum</h1>
+      <p class="hero-desc">Uganda's landmark education reform — shifting from rote memorisation to practical, learner-centred education that equips students with 21st-century skills for a rapidly changing world.</p>
+      <div class="hero-btns">
+        <a href="curriculum.html" class="btn-primary">Explore Curriculum</a>
+        <a href="about.html" class="btn-outline">View All Subjects</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Learning Domains</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">21</div>
+        <div class="stat-label">Learning Areas</div>
+      </div>
+      <div class="stat-item accent">
+        <div class="stat-num">98%</div>
+        <div class="stat-label">2024 UCE Pass Rate</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">2020</div>
+        <div class="stat-label">Rollout Began (S.1)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT STRIP -->
+<div id="about" class="about-strip">
+  <div class="about-icon">🏫</div>
+  <p>
+    Developed by the <strong>National Curriculum Development Centre (NCDC)</strong> under the Ministry of Education and Sports, the CBC was introduced in Senior One in <strong>January 2020</strong> and completed its first full O-Level cycle in 2024, with <strong>98.05% of candidates</strong> qualifying for the Uganda Certificate of Education — a historic milestone.
+  </p>
+  <div class="about-icon">📋</div>
+  <p>
+    The curriculum organises learning into <strong>four broad domains</strong> and <strong>21 learning areas</strong>, integrating cross-cutting issues, project-based learning, and continuous school-based assessment that counts for <strong>20% of the final grade</strong>.
+  </p>
+</div>
+
+<!-- DOMAINS -->
+<section class="section fade-in" id="domains">
+  <span class="section-tag">Framework</span>
+  <h2 class="section-title">The Four Learning Domains</h2>
+  <p class="section-sub">The CBC organises all subjects under four broad domains, each designed to develop specific competencies aligned with real-world applications.</p>
+  <div class="domains-grid">
+
+    <div class="domain-card sci">
+      <span class="domain-icon">🔬</span>
+      <h3>Scientific Domain</h3>
+      <p>Builds a strong foundation in scientific inquiry, practical investigation, and applied sciences — preparing learners to solve real-world problems.</p>
+      <div class="subject-pills">
+        <span class="pill blue">Physics</span>
+        <span class="pill blue">Chemistry</span>
+        <span class="pill blue">Biology</span>
+        <span class="pill blue">Human Biology</span>
+        <span class="pill blue">General Science</span>
+        <span class="pill blue">Agriculture</span>
+      </div>
+    </div>
+
+    <div class="domain-card math">
+      <span class="domain-icon">📐</span>
+      <h3>Mathematics & Technology Domain</h3>
+      <p>Fosters logical reasoning, problem-solving, innovation, and entrepreneurial thinking in an increasingly technology-driven world.</p>
+      <div class="subject-pills">
+        <span class="pill green">Mathematics</span>
+        <span class="pill green">Additional Maths</span>
+        <span class="pill green">ICT</span>
+        <span class="pill green">Design & Technology</span>
+        <span class="pill green">Technical Drawing</span>
+        <span class="pill green">Entrepreneurship</span>
+      </div>
+    </div>
+
+    <div class="domain-card hum">
+      <span class="domain-icon">📚</span>
+      <h3>Humanities Domain</h3>
+      <p>Nurtures communication skills, cultural appreciation, ethical reasoning, and civic engagement through languages and social sciences.</p>
+      <div class="subject-pills">
+        <span class="pill purple">English Language</span>
+        <span class="pill purple">Kiswahili</span>
+        <span class="pill purple">Local Languages</span>
+        <span class="pill purple">History & Political Education</span>
+        <span class="pill purple">Geography</span>
+        <span class="pill purple">CRE / IRE</span>
+        <span class="pill purple">Literature</span>
+        <span class="pill purple">Foreign Languages</span>
+      </div>
+    </div>
+
+    <div class="domain-card arts">
+      <span class="domain-icon">🎨</span>
+      <h3>Creative, Technical & Vocational Domain</h3>
+      <p>Develops creativity, aesthetic appreciation, physical wellbeing, and marketable vocational skills for the world of work.</p>
+      <div class="subject-pills">
+        <span class="pill gold">Art & Design</span>
+        <span class="pill gold">Music</span>
+        <span class="pill gold">Physical Education</span>
+        <span class="pill gold">Home Economics</span>
+        <span class="pill gold">Fine Art</span>
+        <span class="pill gold">Performing Arts</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- KEY FEATURES -->
+<div class="section-full fade-in">
+  <div class="inner">
+    <span class="section-tag gold">What's New</span>
+    <h2 class="section-title">Key Changes from the Old Curriculum</h2>
+    <p class="section-sub">The CBC represents a fundamental shift in how Uganda teaches, assesses, and thinks about education.</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon green">🎯</div>
+        <h4>Competency-Based Learning</h4>
+        <p>Moved from an objective-based, rote-memorisation model to one focused on building practical, demonstrable competencies.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon gold">👩‍🎓</div>
+        <h4>Learner-Centred Approach</h4>
+        <p>The child is now at the centre of the learning process. Teachers act as facilitators rather than the sole source of knowledge.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon blue">💻</div>
+        <h4>ICT Integration Across All Subjects</h4>
+        <p>Digital literacy is woven into every subject area, preparing students for a modern, connected economy.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon purple">🛠️</div>
+        <h4>Project-Based Learning</h4>
+        <p>Students undertake projects that simulate real-world challenges, building teamwork, research, and problem-solving skills.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon red">📊</div>
+        <h4>Continuous Assessment (20%)</h4>
+        <p>School-based formative assessment now contributes 20% of the final grade, reducing reliance on a single high-stakes exam.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon gold">🌍</div>
+        <h4>Kiswahili Made Compulsory</h4>
+        <p>Compulsory for all S.1 and S.2 students to improve competitiveness across the East African region for employment and communication.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon green">💼</div>
+        <h4>Dual Certification Pathway</h4>
+        <p>Students can earn both UNEB certification for academic progression and DIT certification for direct entry into the world of work.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon blue">🇨🇳</div>
+        <h4>New Foreign Languages</h4>
+        <p>Chinese has been added to the foreign language menu, alongside French, German, Arabic, and Latin, expanding global opportunities.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SUBJECTS TABLE -->
+<section class="subjects-section fade-in" id="subjects">
+  <div class="inner">
+    <span class="section-tag">Full Menu</span>
+    <h2 class="section-title">Subjects by Level</h2>
+    <p class="section-sub">Browse the complete subject offerings across O-Level (S.1–S.4) and the revised A-Level (S.5–S.6).</p>
+
+    <div class="level-tabs">
+      <button class="tab-btn active" onclick="showTab('olevel', this)">O-Level (S.1 – S.4)</button>
+      <button class="tab-btn" onclick="showTab('alevel', this)">A-Level (S.5 – S.6)</button>
+    </div>
+
+    <!-- O-LEVEL -->
+    <div class="subjects-panel active" id="panel-olevel">
+      <table class="subjects-table">
+        <thead>
+          <tr>
+            <th>Subject</th>
+            <th>Domain</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>English Language</td><td>Humanities</td><td><span class="status-badge compulsory">Compulsory</span></td></tr>
+          <tr><td>Kiswahili</td><td>Humanities / Languages</td><td><span class="status-badge compulsory">Compulsory S.1–S.2</span></td></tr>
+          <tr><td>Mathematics</td><td>Mathematics & Technology</td><td><span class="status-badge compulsory">Compulsory</span></td></tr>
+          <tr><td>General Science</td><td>Scientific</td><td><span class="status-badge compulsory">Compulsory</span></td></tr>
+          <tr><td>History & Political Education</td><td>Humanities</td><td><span class="status-badge optional">Optional</span></td></tr>
+          <tr><td>Geography</td><td>Humanities</td><td><span class="status-badge optional">Optional</span></td></tr>
+          <tr><td>Christian Religious Education (CRE)</td><td>Humanities</td><td><span class="status-badge optional">Optional</span></td></tr>
+          <tr><td>Islamic Religious Education (IRE)</td><td>Humanities</td><td><span class="status-badge optional">Optional</span></td></tr>
+          <tr><td>Literature in English</td><td>Humanities</td><td><span class="status-badge optional">Optional</span></td></tr>
+          <tr><td>Physics</td><td>Scientific</td><td><span class="status-badge optional">Optional</span></td></tr>
+          <tr><td>Chemistry</td><td>Scientific</td><td><span class="status-badge optional">Optional</span></td></tr>
+          <tr><td>Biology</td><td>Scientific</td><td><span class="status-badge optional">Optional</span></td></tr>
+          <tr><td>Agriculture</td><td>Scientific</td><td><span class="status-badge optional">Optional</span></td></tr>
+          <tr><td>Additional Mathematics</td><td>Mathematics & Technology</td><td><span class="status-badge optional">Optional</span></td></tr>
+          <tr><td>ICT</td><td>Mathematics & Technology</td><td><span class="status-badge optional">Optional</span></td></tr>
+          <tr><td>Entrepreneurship Education</td><td>Mathematics & Technology</td><td><span class="status-badge compulsory">Compulsory S.1–S.2</span></td></tr>
+          <tr><td>Design & Technology</td><td>Mathematics & Technology</td><td><span class="status-badge optional">Optional</span></td></tr>
+          <tr><td>Technical Drawing</td><td>Mathematics & Technology</td><td><span class="status-badge optional">Optional</span></td></tr>
+          <tr><td>Art & Design</td><td>Creative & Vocational</td><td><span class="status-badge optional">Optional</span></td></tr>
+          <tr><td>Music</td><td>Creative & Vocational</td><td><span class="status-badge optional">Optional</span></td></tr>
+          <tr><td>Physical Education</td><td>Creative & Vocational</td><td><span class="status-badge compulsory">Compulsory S.1–S.2</span></td></tr>
+          <tr><td>Home Economics</td><td>Creative & Vocational</td><td><span class="status-badge optional">Optional</span></td></tr>
+          <tr><td>Luganda / Local Languages</td><td>Humanities / Languages</td><td><span class="status-badge optional">Optional</span></td></tr>
+          <tr><td>French / German / Arabic / Latin / Chinese</td><td>Humanities / Foreign Languages</td><td><span class="status-badge new">New Options</span></td></tr>
+          <tr><td>Ugandan Sign Language</td><td>Humanities / Languages</td><td><span class="status-badge new">New</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- A-LEVEL -->
+    <div class="subjects-panel" id="panel-alevel">
+      <table class="subjects-table">
+        <thead>
+          <tr>
+            <th>Subject</th>
+            <th>Category</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Mathematics</td><td>Sciences</td><td><span class="status-badge compulsory">Core</span></td></tr>
+          <tr><td>Physics</td><td>Sciences</td><td><span class="status-badge optional">Optional</span></td></tr>
+          <tr><td>Chemistry</td><td>Sciences</td><td><span class="status-badge optional">Optional</span></td></tr>
+          <tr><td>Biology</td><td>Sciences</td><td><span class="status-badge optional">Optional</span></td></tr>
+          <tr><td>Geography</td><td>Humanities</td><td><span class="status-badge optional">Optional</span></td></tr>
+          <tr><td>Christian Religious Education</td><td>Humanities</td><td><span class="status-badge optional">Optional</span></td></tr>
+          <tr><td>Islamic Religious Education</td><td>Humanities</td><td><span class="status-badge optional">Optional</span></td></tr>
+          <tr><td>History</td><td>Humanities</td><td><span class="status-badge optional">Optional</span></td></tr>
+          <tr><td>Literature in English</td><td>Humanities</td><td><span class="status-badge optional">Optional</span></td></tr>
+          <tr><td>Economics</td><td>Humanities</td><td><span class="status-badge optional">Optional</span></td></tr>
+          <tr><td>ICT</td><td>Vocational</td><td><span class="status-badge optional">Optional</span></td></tr>
+          <tr><td>Art & Design</td><td>Vocational</td><td><span class="status-badge optional">Optional</span></td></tr>
+          <tr><td>Entrepreneurship</td><td>Vocational</td><td><span class="status-badge new">New</span></td></tr>
+          <tr><td>Contemporary Studies</td><td>Vocational / Cross-cutting</td><td><span class="status-badge new">New — includes digital literacy, climate change, financial literacy, leadership</span></td></tr>
+          <tr><td>Kiswahili</td><td>Languages</td><td><span class="status-badge optional">Optional</span></td></tr>
+          <tr><td>Local Languages (Luganda etc.)</td><td>Languages</td><td><span class="status-badge optional">Optional</span></td></tr>
+          <tr><td>Ugandan Sign Languages</td><td>Languages</td><td><span class="status-badge new">New</span></td></tr>
+          <tr><td>Foreign Languages (French, German, Arabic, Chinese)</td><td>Languages</td><td><span class="status-badge optional">Optional</span></td></tr>
+          <tr><td colspan="3" style="color:rgba(255,255,255,0.3); font-size:12px; padding-top:18px;">A-Level revised in 2025 · 29 subjects total · assessed by UNEB end-of-cycle examinations</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ASSESSMENT -->
+<section class="section fade-in" id="assessment">
+  <span class="section-tag">Evaluation</span>
+  <h2 class="section-title">Assessment Structure</h2>
+  <p class="section-sub">The CBC introduces a balanced assessment model that reduces dependence on a single final exam and rewards continuous effort.</p>
+  <div class="assessment-grid">
+    <div class="assess-card">
+      <div class="assess-header green">
+        <span>📝</span> Formative Assessment (School-Based)
+      </div>
+      <div class="assess-body">
+        <ul>
+          <li>Compiled by teachers across the 4-year S.1–S.4 cycle</li>
+          <li>Covers cognitive, affective, and psychomotor domains</li>
+          <li>Includes projects, practicals, and class activities</li>
+          <li>Averaged and submitted to UNEB at end of cycle</li>
+          <li>Managed via NCDC E-learning Management Platform</li>
+        </ul>
+        <div class="weight-row">
+          <div class="weight-label" style="color:var(--green);">Weight</div>
+          <div class="weight-bar-bg"><div class="weight-bar-fill green" style="width:20%;"></div></div>
+          <div class="weight-pct" style="color:var(--green);">20%</div>
+        </div>
+      </div>
+    </div>
+    <div class="assess-card">
+      <div class="assess-header gold">
+        <span>🎓</span> Summative Assessment (UNEB National Exam)
+      </div>
+      <div class="assess-body">
+        <ul>
+          <li>Conducted by the Uganda National Examinations Board</li>
+          <li>Tests acquisition of competencies — not rote recall</li>
+          <li>Emphasises practical skills and research-based questions</li>
+          <li>DIT separately certifies vocational competencies</li>
+          <li>UNEB holds ISO 9001:2015 quality management certification</li>
+        </ul>
+        <div class="weight-row">
+          <div class="weight-label" style="color:var(--gold);">Weight</div>
+          <div class="weight-bar-bg"><div class="weight-bar-fill gold" style="width:80%;"></div></div>
+          <div class="weight-pct" style="color:var(--gold);">80%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALLOUT -->
+<div class="callout fade-in" style="padding: 40px; margin: 0 40px 0;">
+  <div class="callout-icon">🏆</div>
+  <div class="callout-text">
+    <h3>First CBC Cohort — A Historic Milestone</h3>
+    <p>In 2024, Uganda's first cohort of students sat UCE examinations under the new Competency-Based Curriculum. Subjects such as Art & Design, History, and Agriculture thrived under the new model's emphasis on creativity and hands-on learning. The results signalled a promising start to Uganda's educational transformation.</p>
+  </div>
+  <div class="callout-stat">
+    <span class="num">98%</span>
+    <span class="lbl">2024 UCE Pass Rate</span>
+  </div>
+</div>
+
+<!-- CROSS-CUTTING ISSUES -->
+<div class="section-full fade-in" style="margin-top:60px;">
+  <div class="inner">
+    <span class="section-tag">Integrated Themes</span>
+    <h2 class="section-title">Cross-Cutting Issues</h2>
+    <p class="section-sub">These issues are embedded across all subjects — connecting disciplines and helping students understand the complexity of the modern world.</p>
+    <div class="crosscut-chips">
+      <div class="crosscut-chip"><span class="icon">🌿</span> Environmental Awareness & Climate Change</div>
+      <div class="crosscut-chip"><span class="icon">🏥</span> Health Education</div>
+      <div class="crosscut-chip"><span class="icon">🎗️</span> HIV/AIDS Education</div>
+      <div class="crosscut-chip"><span class="icon">⚖️</span> Human Rights</div>
+      <div class="crosscut-chip"><span class="icon">🗳️</span> Democracy & Civic Education</div>
+      <div class="crosscut-chip"><span class="icon">🧒</span> Child Rights & Protection</div>
+      <div class="crosscut-chip"><span class="icon">♀️</span> Gender Equity</div>
+      <div class="crosscut-chip"><span class="icon">💡</span> Financial Literacy</div>
+      <div class="crosscut-chip"><span class="icon">🌐</span> Digital Literacy</div>
+      <div class="crosscut-chip"><span class="icon">🤝</span> Citizenship & Values</div>
+      <div class="crosscut-chip"><span class="icon">🌱</span> Sustainable Development</div>
+      <div class="crosscut-chip"><span class="icon">🧠</span> Life Skills & Personal Development</div>
+      <div class="crosscut-chip"><span class="icon">♿</span> Inclusive Education</div>
+      <div class="crosscut-chip"><span class="icon">🏆</span> Leadership & Ethics</div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section class="section fade-in" id="skills">
+  <div class="skills-split">
+    <div>
+      <span class="section-tag">21st Century</span>
+      <h2 class="section-title">Generic Skills at the Heart of Every Subject</h2>
+      <p class="section-sub">These are not standalone subjects — they are developed within every learning area across the curriculum, progressing in complexity from S.1 to S.4.</p>
+      <div class="skills-list">
+        <div class="skill-row">
+          <div class="skill-dot" style="background:#1a9e6e;"></div>
+          <div class="skill-name">Critical Thinking</div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:95%; background:#1a9e6e;"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-dot" style="background:#c9922a;"></div>
+          <div class="skill-name">Creativity & Innovation</div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:88%; background:#c9922a;"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-dot" style="background:#1a6e9e;"></div>
+          <div class="skill-name">Communication</div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:92%; background:#1a6e9e;"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-dot" style="background:#8b2fc9;"></div>
+          <div class="skill-name">Collaboration & Teamwork</div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:85%; background:#8b2fc9;"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-dot" style="background:#b82c2c;"></div>
+          <div class="skill-name">Information Literacy</div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:80%; background:#b82c2c;"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-dot" style="background:#2a6e3f;"></div>
+          <div class="skill-name">ICT Literacy</div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:90%; background:#2a6e3f;"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-dot" style="background:#9e6e1a;"></div>
+          <div class="skill-name">Flexibility & Adaptability</div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:75%; background:#9e6e1a;"></div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div style="background:var(--black); border-radius:16px; padding:36px; height:100%;">
+        <h3 style="font-family:'Playfair Display',serif; color:#fff; font-size:20px; margin-bottom:20px;">Key Values</h3>
+        <p style="color:rgba(255,255,255,0.5); font-size:13px; margin-bottom:24px; font-weight:300;">The CBC embeds core values across all learning areas, ensuring students develop both knowledge and character.</p>
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <div style="display:flex; gap:14px; align-items:center;">
+            <span style="font-size:22px;">🙏</span>
+            <div>
+              <div style="color:#fff; font-size:14px; font-weight:500;">Respect & Integrity</div>
+              <div style="color:rgba(255,255,255,0.4); font-size:12px; margin-top:2px;">Honesty, fairness, and ethical conduct</div>
+            </div>
+          </div>
+          <div style="display:flex; gap:14px; align-items:center;">
+            <span style="font-size:22px;">🤲</span>
+            <div>
+              <div style="color:#fff; font-size:14px; font-weight:500;">Responsibility</div>
+              <div style="color:rgba(255,255,255,0.4); font-size:12px; margin-top:2px;">Accountability to self, community, and nation</div>
+            </div>
+          </div>
+          <div style="display:flex; gap:14px; align-items:center;">
+            <span style="font-size:22px;">🌐</span>
+            <div>
+              <div style="color:#fff; font-size:14px; font-weight:500;">Patriotism</div>
+              <div style="color:rgba(255,255,255,0.4); font-size:12px; margin-top:2px;">Pride and service to Uganda</div>
+            </div>
+          </div>
+          <div style="display:flex; gap:14px; align-items:center;">
+            <span style="font-size:22px;">🕊️</span>
+            <div>
+              <div style="color:#fff; font-size:14px; font-weight:500;">Peace & Social Cohesion</div>
+              <div style="color:rgba(255,255,255,0.4); font-size:12px; margin-top:2px;">Unity across Uganda's diversity</div>
+            </div>
+          </div>
+          <div style="display:flex; gap:14px; align-items:center;">
+            <span style="font-size:22px;">💡</span>
+            <div>
+              <div style="color:#fff; font-size:14px; font-weight:500;">Lifelong Learning</div>
+              <div style="color:rgba(255,255,255,0.4); font-size:12px; margin-top:2px;">Curiosity, initiative, and self-improvement</div>
+            </div>
+          </div>
+          <div style="display:flex; gap:14px; align-items:center;">
+            <span style="font-size:22px;">♿</span>
+            <div>
+              <div style="color:#fff; font-size:14px; font-weight:500;">Inclusion</div>
+              <div style="color:rgba(255,255,255,0.4); font-size:12px; margin-top:2px;">Leaving no child behind, including learners with special needs</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>Uganda Competency-Based Curriculum</strong></p>
+  <p>Developed by the <strong>National Curriculum Development Centre (NCDC)</strong> · Plot M838, Kyambogo, P.O. Box 7002, Kampala, Uganda</p>
+  <p style="margin-top:8px;">Official resources: <a href="https://ncdc.go.ug" target="_blank">ncdc.go.ug</a> &nbsp;·&nbsp; <a href="https://uneb.ac.ug" target="_blank">uneb.ac.ug</a> &nbsp;·&nbsp; Ministry of Education and Sports</p>
+  <p style="margin-top:12px; font-size:11px; opacity:0.5;">This site is an informational reference. Content compiled from official NCDC and UNEB publications, 2019–2025.</p>
+</footer>
+
+<script>
+// Tab switching
+function showTab(level, btn) {
+  document.querySelectorAll('.subjects-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + level).classList.add('active');
+  btn.classList.add('active');
+}
+
+// Scroll fade-in
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Smooth scroll for nav
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+<script src="extras.js"></script></body>
+</html>
