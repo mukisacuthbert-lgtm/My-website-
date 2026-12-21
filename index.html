@@ -504,7 +504,8 @@ footer strong { color: rgba(255,255,255,0.7); }
 /* ─── RESPONSIVE ─── */
 @media (max-width: 768px) {
   nav { padding: 0 20px; }
-  .nav-links { display: none; }
+  .nav-links { display: flex; overflow-x: auto; gap: 16px; max-width: 58vw; }
+  .nav-links a { margin-left: 0; white-space: nowrap; flex-shrink: 0; }
   .hero { padding: 50px 20px 60px; }
   .hero-inner { grid-template-columns: 1fr; }
   .hero-stats { grid-template-columns: 1fr 1fr; }
