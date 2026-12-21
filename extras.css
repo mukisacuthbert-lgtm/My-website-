@@ -9,3 +9,4 @@
 .quiz-q label.right{background:var(--green-lt);border-color:var(--green)}.quiz-q label.wrong{background:#fbeaea;border-color:var(--red)}
 .quiz-result{font-family:'Playfair Display',serif;font-size:28px;margin-top:18px}
 .updated{margin-top:10px;font-size:11px;opacity:.6}
+@media (max-width: 768px){ .nav-links{display:flex !important;flex-direction:row !important;flex-wrap:nowrap !important;align-items:center;visibility:visible !important;opacity:1 !important;overflow-x:auto;gap:16px;max-width:58vw;position:static !important} .nav-links li{flex-shrink:0} .nav-links a{margin-left:0;white-space:nowrap} .hamburger{display:none !important} }
