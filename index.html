@@ -504,7 +504,7 @@ footer strong { color: rgba(255,255,255,0.7); }
 /* ─── RESPONSIVE ─── */
 @media (max-width: 768px) {
   nav { padding: 0 20px; }
-  .nav-links { display: flex !important; visibility: visible !important; opacity: 1 !important; overflow-x: auto; gap: 16px; max-width: 58vw; position: static !important; }
+  .nav-links { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; align-items: center; visibility: visible !important; opacity: 1 !important; overflow-x: auto; gap: 16px; max-width: 58vw; position: static !important; }
   .nav-links a { margin-left: 0; white-space: nowrap; flex-shrink: 0; }
   .hero { padding: 50px 20px 60px; }
   .hero-inner { grid-template-columns: 1fr; }
