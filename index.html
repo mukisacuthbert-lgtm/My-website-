@@ -1010,5 +1010,13 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
   });
 });
 </script>
-<script src="extras.js"></script></body>
+<script src="extras.js"></script><audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+document.addEventListener('pointerdown', function() {
+  document.getElementById('bgMusic').play();
+}, { once: true });
+                          </script></body>
 </html>
