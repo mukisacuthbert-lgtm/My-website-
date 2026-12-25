@@ -1018,9 +1018,12 @@ function startMusic() {
   var m = document.getElementById('bgMusic');
   m.play().then(function() {
     document.removeEventListener('click', startMusic);
+    document.removeEventListener('touchstart', startMusic);
   }).catch(function() {});
 }
+window.addEventListener('load', startMusic);
 document.addEventListener('click', startMusic);
+document.addEventListener('touchstart', startMusic);
 </script>
   <script>
 var autoScroll;
