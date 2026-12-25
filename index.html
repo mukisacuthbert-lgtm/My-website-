@@ -1023,12 +1023,28 @@ function startMusic() {
 document.addEventListener('click', startMusic);
 </script>
   <script>
-var autoScroll = setInterval(function() {
-  window.scrollBy(0, 1);
-  if (window.innerHeight + window.scrollY >= document.body.scrollHeight) {
-    clearInterval(autoScroll);
-  }
-}, 30);
+var autoScroll;
+var resumeTimer;
+
+function startAutoScroll() {
+  clearInterval(autoScroll);
+  autoScroll = setInterval(function() {
+    window.scrollBy(0, 1);
+    if (window.innerHeight + window.scrollY >= document.body.scrollHeight) {
+      clearInterval(autoScroll);
+    }
+  }, 30);
+}
+
+function pauseAutoScroll() {
+  clearInterval(autoScroll);
+  clearTimeout(resumeTimer);
+  resumeTimer = setTimeout(startAutoScroll, 3000);
+}
+
+document.addEventListener('touchstart', pauseAutoScroll);
+document.addEventListener('wheel', pauseAutoScroll);
+startAutoScroll();
   </script>
                               </body>
 </html>
