@@ -1022,5 +1022,13 @@ function startMusic() {
 }
 document.addEventListener('click', startMusic);
 </script>
+  <script>
+var autoScroll = setInterval(function() {
+  window.scrollBy(0, 1);
+  if (window.innerHeight + window.scrollY >= document.body.scrollHeight) {
+    clearInterval(autoScroll);
+  }
+}, 30);
+  </script>
                               </body>
 </html>
