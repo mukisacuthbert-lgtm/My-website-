@@ -1013,10 +1013,14 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
 <script src="extras.js"></script><audio id="bgMusic" loop>
   <source src="music.mp3" type="audio/mpeg">
 </audio>
-
 <script>
-document.addEventListener('pointerdown', function() {
-  document.getElementById('bgMusic').play();
-}, { once: true });
-                          </script></body>
+function startMusic() {
+  var m = document.getElementById('bgMusic');
+  m.play().then(function() {
+    document.removeEventListener('click', startMusic);
+  }).catch(function() {});
+}
+document.addEventListener('click', startMusic);
+</script>
+                              </body>
 </html>
